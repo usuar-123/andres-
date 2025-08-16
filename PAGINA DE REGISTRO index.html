@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Servicios de Lavado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .form-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .form-card:hover {
+            transform: translateY(-5px);
+        }
+        .chart-container {
+            height: 400px;
+            min-height: 300px;
+        }
+        @media (max-width: 768px) {
+            .flex-container {
+                flex-direction: column;
+            }
+            .form-section, .chart-section {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">Registro de Servicios de Lavado</h1>
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <p class="text-gray-700">Bienvenido al sistema de registro de servicios de lavado. Aquí podrás registrar nuevos servicios, visualizar estadísticas y gestionar los registros existentes.</p>
+        </div>
+        <a href="Logininfinyty.html"  target="_blank">
+  <button class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500" onclick="alert('¡deseas cerrar sesión!')">cerrar sesión</button>
+</a>
+
+        <div class="mt-6 mb-8">
+            <p class="text-gray-600">Para registrar un nuevo servicio, completa el formulario a continuación. Asegúrate de ingresar todos los campos requeridos.</p>
+        <div class="flex flex-container gap-8">
+            <!-- Sección del Formulario -->
+            <div class="form-section w-1/2">
+                <div class="form-card bg-white p-8 rounded-lg">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6">Nuevo Servicio</h2>
+                    
+                    <form id="registroForm" class="space-y-4">
+                        <!-- Campo: Nombre del Lavador -->
+                        <div>
+                            <label for="lavador" class="block text-sm font-medium text-gray-700">Nombre del Lavador</label>
+                            <input type="text" id="lavador" name="lavador" required 
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                                   placeholder="Ej: Carlos González">
+                        </div>
+                        
+                        <!-- Campo: Código iBanner -->
+                        <div>
+                            <label for="codigo" class="block text-sm font-medium text-gray-700">Código iBanner del Lavador</label>
+                            <input type="text" id="codigo" name="codigo" required 
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                                   placeholder="Ej: IB12345">
+                        </div>
+                        
+                        <!-- Campo: Precio del Servicio -->
+                        <div>
+                            <label for="precio" class="block text-sm font-medium text-gray-700">Precio del Servicio ($)</label>
+                            <input type="number" id="precio" name="precio" min="1" required 
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                                   placeholder="Ej: 25000">
+                        </div>
+                        
+                        <!-- Campo: Valor Cancelado -->
+                        <div>
+                            <label for="cancelado" class="block text-sm font-medium text-gray-700">Valor Cancelado ($)</label>
+                            <input type="number" id="cancelado" name="cancelado" min="0" required 
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                                   placeholder="Ej: 20000">
+                        </div>
+                        
+                        <!-- Campos: Fecha y Hora -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="fecha" class="block text-sm font-medium text-gray-700">Fecha</label>
+                                <input type="date" id="fecha" name="fecha" required 
+                                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="hora" class="block text-sm font-medium text-gray-700">Hora</label>
+                                <input type="time" id="hora" name="hora" required 
+                                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" 
+                                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                Registrar Servicio
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Sección de Gráficos -->
+            <div class="chart-section w-1/2">
+                <div class="chart-card bg-white p-8 rounded-lg shadow-lg h-full">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6">Estadísticas de Servicios</h2>
+                    
+                    <!-- Selector de tipo de gráfico -->
+                    <div class="mb-6">
+                        <label for="tipoGrafico" class="block text-sm font-medium text-gray-700">Tipo de Estadística</label>
+                        <select id="tipoGrafico" 
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                            <option value="lavadores">Servicios por Lavador</option>
+                            <option value="precios">Distribución de Precios</option>
+                            <option value="cancelado_vs_precio">Cancelado vs Precio</option>
+                            <option value="horas">Servicios por Hora</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Contenedor del gráfico -->
+                    <div class="chart-container">
+                        <canvas id="estadisticasChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sección de registros -->
+        <div class="mt-8 bg-white p-6 rounded-lg shadow">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-semibold text-gray-800">Registros de Servicios</h2>
+                <button id="limpiarRegistros" class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                    Limpiar Todos los Registros
+                </button>
+            </div>
+            <div id="ultimosRegistros" class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Lavador</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Precio ($)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cancelado ($)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha/Hora</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Diferencia ($)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrosBody" class="bg-white divide-y divide-gray-200">
+                        <!-- Los registros se agregarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Clave para almacenar en localStorage
+        const STORAGE_KEY = 'registrosLavado';
+        
+        // Obtener registros desde localStorage o iniciar array vacío
+        let registros = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+        // Variables para el gráfico
+        let estadisticasChart;
+        const ctx = document.getElementById('estadisticasChart').getContext('2d');
+
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Establecer fecha actual como valor por defecto
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('fecha').value = today;
+            
+            // Mostrar registros iniciales
+            mostrarRegistros();
+            
+            // Crear gráfico inicial
+            actualizarGrafico('lavadores');
+            
+            // Configurar el formulario
+            document.getElementById('registroForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                agregarRegistro();
+            });
+            
+            // Configurar cambio de tipo de gráfico
+            document.getElementById('tipoGrafico').addEventListener('change', function() {
+                actualizarGrafico(this.value);
+            });
+            
+            // Configurar botón de limpiar registros
+            document.getElementById('limpiarRegistros').addEventListener('click', function() {
+                if(confirm('¿Está seguro que desea eliminar TODOS los registros? Esta acción no se puede deshacer.')) {
+                    limpiarRegistros();
+                }
+            });
+        });
+
+        // Función para guardar registros en localStorage
+        function guardarRegistros() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+        }
+
+        // Función para agregar un nuevo registro
+        function agregarRegistro() {
+            const form = document.getElementById('registroForm');
+            const nuevoRegistro = {
+                id: Date.now(), // ID único basado en timestamp
+                lavador: form.lavador.value,
+                codigo: form.codigo.value,
+                precio: parseInt(form.precio.value),
+                cancelado: parseInt(form.cancelado.value),
+                fecha: form.fecha.value,
+                hora: form.hora.value,
+                fechaRegistro: new Date().toISOString() // Agregamos fecha/hora de registro
+            };
+            
+            registros.push(nuevoRegistro);
+            guardarRegistros();
+            mostrarRegistros();
+            
+            // Actualizar el gráfico con el tipo seleccionado actualmente
+            const tipo = document.getElementById('tipoGrafico').value;
+            actualizarGrafico(tipo);
+            
+            // Limpiar el formulario
+            form.reset();
+            document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
+            
+            // Mostrar mensaje de éxito
+            alert('Servicio registrado exitosamente');
+        }
+
+        // Función para limpiar todos los registros
+        function limpiarRegistros() {
+            registros = [];
+            guardarRegistros();
+            mostrarRegistros();
+            actualizarGrafico(document.getElementById('tipoGrafico').value);
+            alert('Todos los registros han sido eliminados');
+        }
+
+        // Función para eliminar un registro específico
+        function eliminarRegistro(id) {
+            if(confirm('¿Está seguro que desea eliminar este registro?')) {
+                registros = registros.filter(registro => registro.id !== id);
+                guardarRegistros();
+                mostrarRegistros();
+                actualizarGrafico(document.getElementById('tipoGrafico').value);
+            }
+        }
+
+        // Función para mostrar los registros en la tabla
+        function mostrarRegistros() {
+            const body = document.getElementById('registrosBody');
+            body.innerHTML = '';
+            
+            // Mostrar registros ordenados por fecha de registro (más recientes primero)
+            const registrosOrdenados = [...registros].sort((a, b) => 
+                new Date(b.fechaRegistro) - new Date(a.fechaRegistro));
+            
+            registrosOrdenados.forEach(registro => {
+                // Calculamos la diferencia entre precio y valor cancelado
+                const diferencia = registro.precio - registro.cancelado;
+                const diferenciaClass = diferencia > 0 ? 'text-red-600' : 'text-green-600';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${registro.lavador}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${registro.codigo}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${registro.precio.toLocaleString()}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${registro.cancelado.toLocaleString()}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${registro.fecha} ${registro.hora}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm ${diferenciaClass}">${diferencia.toLocaleString()}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <button onclick="eliminarRegistro(${registro.id})" class="text-red-600 hover:text-red-800">
+                            Eliminar
+                        </button>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+
+        // Función para actualizar el gráfico según el tipo seleccionado
+        function actualizarGrafico(tipo) {
+            let labels, dataset, titulo, colors, dataset2;
+            
+            switch(tipo) {
+                case 'lavadores':
+                    // Servicios por lavador
+                    const lavadores = {};
+                    registros.forEach(registro => {
+                        if (!lavadores[registro.lavador]) {
+                            lavadores[registro.lavador] = 0;
+                        }
+                        lavadores[registro.lavador]++;
+                    });
+                    
+                    labels = Object.keys(lavadores);
+                    dataset = Object.values(lavadores);
+                    titulo = 'Servicios por Lavador';
+                    colors = 'rgba(59, 130, 246, 0.6)'; // Azul
+                    break;
+                    
+                case 'precios':
+                    // Distribución de precios
+                    const rangosPrecio = {
+                        'Menos de 15K': 0,
+                        '15K-20K': 0,
+                        '20K-25K': 0,
+                        '25K-30K': 0,
+                        'Más de 30K': 0
+                    };
+                    
+                    registros.forEach(registro => {
+                        const precio = registro.precio;
+                        if (precio < 15000) rangosPrecio['Menos de 15K']++;
+                        else if (precio < 20000) rangosPrecio['15K-20K']++;
+                        else if (precio < 25000) rangosPrecio['20K-25K']++;
+                        else if (precio < 30000) rangosPrecio['25K-30K']++;
+                        else rangosPrecio['Más de 30K']++;
+                    });
+                    
+                    labels = Object.keys(rangosPrecio);
+                    dataset = Object.values(rangosPrecio);
+                    titulo = 'Distribución de Precios';
+                    colors = 'rgba(16, 185, 129, 0.6)'; // Verde
+                    break;
+                    
+                case 'cancelado_vs_precio':
+                    // Comparación entre precio y valor cancelado (gráfico de barras agrupadas)
+                    const lavadoresUnicos = [...new Set(registros.map(r => r.lavador))];
+                    
+                    labels = lavadoresUnicos;
+                    
+                    // Calcular promedio de precios y cancelados por lavador
+                    const promedios = {};
+                    
+                    lavadoresUnicos.forEach(lavador => {
+                        const servicios = registros.filter(r => r.lavador === lavador);
+                        const totalPrecio = servicios.reduce((sum, s) => sum + s.precio, 0);
+                        const totalCancelado = servicios.reduce((sum, s) => sum + s.cancelado, 0);
+                        
+                        promedios[lavador] = {
+                            precio: Math.round(totalPrecio / servicios.length),
+                            cancelado: Math.round(totalCancelado / servicios.length)
+                        };
+                    });
+                    
+                    dataset = lavadoresUnicos.map(l => promedios[l].precio);
+                    dataset2 = lavadoresUnicos.map(l => promedios[l].cancelado);
+                    titulo = 'Promedio Precio vs Cancelado por Lavador';
+                    colors = ['rgba(59, 130, 246, 0.6)', 'rgba(245, 158, 11, 0.6)']; // Azul y amarillo
+                    break;
+                    
+                case 'horas':
+                    // Servicios por hora del día
+                    const horas = {};
+                    for (let i = 8; i <= 20; i++) {
+                        horas[`${i}:00 - ${i+1}:00`] = 0;
+                    }
+                    
+                    registros.forEach(registro => {
+                        const horaNum = parseInt(registro.hora.split(':')[0]);
+                        for (let i = 8; i <= 20; i++) {
+                            if (horaNum >= i && horaNum < i+1) {
+                                horas[`${i}:00 - ${i+1}:00`]++;
+                                break;
+                            }
+                        }
+                    });
+                    
+                    labels = Object.keys(horas);
+                    dataset = Object.values(horas);
+                    titulo = 'Servicios por Hora del Día';
+                    colors = 'rgba(124, 58, 237, 0.6)'; // Violeta
+                    break;
+            }
+            
+            // Si ya existe un gráfico, destruirlo primero
+            if (estadisticasChart) {
+                estadisticasChart.destroy();
+            }
+            
+            // Configuración del gráfico según el tipo
+            let chartConfig;
+            if (tipo === 'cancelado_vs_precio') {
+                // Gráfico de barras agrupadas
+                chartConfig = {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Precio',
+                                data: dataset,
+                                backgroundColor: colors[0],
+                                borderColor: colors[0].replace('0.6', '1'),
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Cancelado',
+                                data: dataset2,
+                                backgroundColor: colors[1],
+                                borderColor: colors[1].replace('0.6', '1'),
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: titulo,
+                                font: {
+                                    size: 18
+                                }
+                            },
+                            legend: {
+                                position: 'top',
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    precision: 0
+                                }
+                            }
+                        }
+                    }
+                };
+            } else {
+                // Gráfico de barras simple
+                chartConfig = {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: titulo,
+                            data: dataset,
+                            backgroundColor: colors,
+                            borderColor: colors.replace('0.6', '1'),
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: titulo,
+                                font: {
+                                    size: 18
+                                }
+                            },
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    precision: 0
+                                }
+                            }
+                        }
+                    }
+                };
+            }
+            
+            // Crear nuevo gráfico
+            estadisticasChart = new Chart(ctx, chartConfig);
+        }
+    </script>
+</body>
+</html>
